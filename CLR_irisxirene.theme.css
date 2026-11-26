@@ -48,6 +48,25 @@
   --chatbox-outline: transparent; /* outline around the box; e.g. var(--window-border) = faint line */
   --chatbox-focus-glow: transparent; /* glow while typing; e.g. var(--main-color) = ClearVision glow */
 
+  /* ---------- EXTRA POLISH ---------- */
+  --codeblock-background: rgba(15, 20, 33, 0.55); /* code block fill */
+  --codeblock-accent: var(--accent-sky); /* thin line on top of code blocks; transparent = off */
+  --codeblock-radius: 10px; /* code block corners */
+  --reply-line-color: var(--main-color); /* line from a reply to the original message */
+  --reply-line-glow: 3px; /* its glow; 0px = off */
+  --member-hover-nudge: 4px; /* member list: slide right on hover; 0px = off */
+  --member-hover-glow: var(--main-color); /* member list: avatar glow on hover; transparent = off */
+  --status-ring-glow: 2px; /* member & DM avatars glow in their status color; 0px = off */
+  --profile-border-1: var(--main-color); /* profile popout gradient border: start... */
+  --profile-border-2: var(--accent-sky); /* ...and end */
+  --profile-border-width: 2px; /* 0px = no border */
+  --typing-dot-1: var(--main-color); /* "someone is typing" dots... */
+  --typing-dot-2: var(--accent-sky);
+  --typing-dot-3: var(--accent-frost);
+  --typing-dot-animation: clr-dot-bounce; /* clr-dot-bounce = bounce | none = Discord's own */
+  --folder-background: rgba(130, 106, 167, 0.18); /* opened server folder backdrop */
+  --folder-glow: var(--main-color); /* its glow; transparent = off */
+
   /* ---------- VOICE & CALL ANIMATIONS (set any to none to turn it off) ---------- */
   --voice-user-animation: clr-slide-in; /* people slide into a voice channel's list */
   --voice-speaking-animation: clr-speak; /* breathing ring around speaking avatars */

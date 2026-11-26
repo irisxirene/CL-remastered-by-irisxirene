@@ -130,6 +130,25 @@
   --scrollbar-color: var(--main-color);
   --scrollbar-idle-color: transparent;
 
+  /* extra polish */
+  --codeblock-background: rgba(15, 20, 33, 0.55);
+  --codeblock-accent: var(--accent-sky);
+  --codeblock-radius: 10px;
+  --reply-line-color: var(--main-color);
+  --reply-line-glow: 3px;
+  --member-hover-nudge: 4px;
+  --member-hover-glow: var(--main-color);
+  --status-ring-glow: 2px;
+  --profile-border-1: var(--main-color);
+  --profile-border-2: var(--accent-sky);
+  --profile-border-width: 2px;
+  --typing-dot-1: var(--main-color);
+  --typing-dot-2: var(--accent-sky);
+  --typing-dot-3: var(--accent-frost);
+  --typing-dot-animation: clr-dot-bounce;
+  --folder-background: rgba(130, 106, 167, 0.18);
+  --folder-glow: var(--main-color);
+
   /* voice & call animations */
   --voice-user-animation: clr-slide-in;
   --voice-speaking-animation: clr-speak;
@@ -258,6 +277,10 @@
 @keyframes clr-speak {
   0%, 100% { box-shadow: 0 0 0 2px var(--voice-speaking-glow), 0 0 3px 0 var(--voice-speaking-glow); }
   50% { box-shadow: 0 0 0 2px var(--voice-speaking-glow), 0 0 10px 2px var(--voice-speaking-glow); }
+}
+@keyframes clr-dot-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 1; }
+  30% { transform: translateY(-3px); opacity: 0.7; }
 }
 @keyframes clr-live {
   50% { box-shadow: 0 0 10px 1px var(--danger-color); }
@@ -631,6 +654,101 @@ li[class*="containerDefault_"] [class*="mainContent_"] [class*="name_"] [class*=
 }
 
 /* =====================================================================
+ * EXTRA POLISH - code blocks, replies, members, status, profiles,
+ * typing dots, server folders
+ * ===================================================================== */
+
+/* code blocks: rounded card, navy tint, thin sky line on top (inline `code` is left alone) */
+[class*="markup_"] pre > code {
+  border: none;
+  border-radius: var(--codeblock-radius);
+  background: var(--codeblock-background);
+  box-shadow: inset 0 2px 0 var(--codeblock-accent), 0 0 0 1px var(--window-border);
+}
+
+/* reply line (from a reply up to the original message): your color, soft glow */
+[class*="repliedMessageClickableSpine_"] {
+  border-color: var(--reply-line-color);
+  filter: drop-shadow(0 0 var(--reply-line-glow) var(--reply-line-color));
+}
+
+/* member list: slide right on hover + glowing avatar (builds on ClearVision's name highlight) */
+[class*="member_"]:hover [class*="memberInner_"] {
+  transform: translateX(var(--member-hover-nudge));
+}
+[class*="member_"]:hover [class*="memberInner_"]:active {
+  transform: translateX(var(--member-hover-nudge)) scale(0.95); /* keep ClearVision's click squish */
+}
+[class*="membersWrap_"] [class*="member_"]:hover [class*="avatar_"] svg {
+  filter: drop-shadow(0 0 4px var(--member-hover-glow)) !important;
+}
+
+/* status rings: avatars in the member list and DM list glow in their status color.
+ * Discord marks the status dot with a mask named after the status (svg-mask-status-online, ...). */
+:is([class*="membersWrap_"], [class*="privateChannels_"]) svg:has(> rect[mask*="status-online"]) {
+  filter: drop-shadow(0 0 var(--status-ring-glow) var(--online-color));
+}
+:is([class*="membersWrap_"], [class*="privateChannels_"]) svg:has(> rect[mask*="status-idle"]) {
+  filter: drop-shadow(0 0 var(--status-ring-glow) var(--idle-color));
+}
+:is([class*="membersWrap_"], [class*="privateChannels_"]) svg:has(> rect[mask*="status-dnd"]) {
+  filter: drop-shadow(0 0 var(--status-ring-glow) var(--dnd-color));
+}
+:is([class*="membersWrap_"], [class*="privateChannels_"]) svg:has(> rect[mask*="status-streaming"]) {
+  filter: drop-shadow(0 0 var(--status-ring-glow) var(--streaming-color));
+}
+
+/* profile popout + DM profile panel: rounded, with a gradient border
+ * (not on Nitro profiles that bring their own theme colors) */
+.user-profile-popout:not(.custom-user-profile-theme),
+.user-profile-sidebar-redesign:not(.custom-user-profile-theme) {
+  border-radius: var(--panel-radius);
+}
+.user-profile-popout:not(.custom-user-profile-theme)::after,
+.user-profile-sidebar-redesign:not(.custom-user-profile-theme)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: inherit;
+  padding: var(--profile-border-width);
+  background: linear-gradient(135deg, var(--profile-border-1), var(--profile-border-2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* "someone is typing" dots: palette colors, bouncing one after another */
+[class*="typing_"] [class*="dots_"] :is(circle, [class*="dot_"]) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: var(--typing-dot-animation) 1.2s ease-in-out infinite;
+}
+[class*="typing_"] [class*="dots_"] :is(circle, [class*="dot_"]):nth-child(1) {
+  fill: var(--typing-dot-1);
+  background-color: var(--typing-dot-1);
+}
+[class*="typing_"] [class*="dots_"] :is(circle, [class*="dot_"]):nth-child(2) {
+  fill: var(--typing-dot-2);
+  background-color: var(--typing-dot-2);
+  animation-delay: 0.15s;
+}
+[class*="typing_"] [class*="dots_"] :is(circle, [class*="dot_"]):nth-child(3) {
+  fill: var(--typing-dot-3);
+  background-color: var(--typing-dot-3);
+  animation-delay: 0.3s;
+}
+
+/* opened server folders: soft rounded backdrop in a palette tint with a glow */
+[class*="folderGroupBackground_"],
+[class*="folderGroup_"][class*="isExpanded_"] [class*="folderGroupBackground_"] {
+  background: var(--folder-background);
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--window-border), 0 0 14px -4px var(--folder-glow);
+}
+
+/* =====================================================================
  * VOICE & CALL ANIMATIONS
  * ===================================================================== */
 
@@ -722,7 +840,7 @@ li[class*="containerDefault_"] [class*="mainContent_"] [class*="name_"] [class*=
 }
 
 /* ---- respect "Reduce Motion" (Discord Accessibility setting or OS setting) ---- */
-.reduce-motion :is([class*="messageListItem_"], [class*="blobContainer_"], [class*="lookFilled_"], .vc-ranb-button, [class*="linkTop_"], [class*="overflow_"], [role="menu"], [class*="contentWrapper_"], [class*="reaction_"], [class*="reactionBtn_"], [class*="voiceUser_"], [class*="voiceUser_"] [class*="avatar_"], [class*="panels_"] > *, [class*="callContainer_"], [class*="tile_"], [class*="border_"][class*="speaking"], [class*="liveIndicator_"]),
+.reduce-motion :is([class*="messageListItem_"], [class*="blobContainer_"], [class*="lookFilled_"], .vc-ranb-button, [class*="linkTop_"], [class*="overflow_"], [role="menu"], [class*="contentWrapper_"], [class*="reaction_"], [class*="reactionBtn_"], [class*="voiceUser_"], [class*="voiceUser_"] [class*="avatar_"], [class*="panels_"] > *, [class*="callContainer_"], [class*="tile_"], [class*="border_"][class*="speaking"], [class*="liveIndicator_"], [class*="memberInner_"], [class*="dots_"] circle, [class*="dots_"] [class*="dot_"]),
 .reduce-motion [class*="leading_"]::before,
 .reduce-motion [class*="linkTop_"]::after {
   animation: none !important;
@@ -747,7 +865,10 @@ li[class*="containerDefault_"] [class*="mainContent_"] [class*="name_"] [class*=
   [class*="callContainer_"],
   [class*="tile_"],
   [class*="border_"][class*="speaking"],
-  [class*="liveIndicator_"] {
+  [class*="liveIndicator_"],
+  [class*="memberInner_"],
+  [class*="dots_"] circle,
+  [class*="dots_"] [class*="dot_"] {
     animation: none !important;
     transform: none !important;
   }
