@@ -1,6 +1,6 @@
 # CLR_irisxirene
 
-A soft navy & purple theme for [Vencord](https://vencord.dev) by **irisxirene**, based on [ClearVision v7](https://github.com/ClearVision/ClearVision-v7).
+A soft navy & purple theme for [Vencord](https://vencord.dev) by **irisxirene**, based on [ClearVision v7](https://github.com/ClearVision/ClearVision-v7) and Chillax.
 
 It keeps ClearVision's chat style and adds a floating-window layout, frosted-glass menus, a pastel palette and gentle animations, all of which you can tweak or switch off from one settings file.
 
