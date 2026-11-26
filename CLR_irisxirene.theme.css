@@ -1,0 +1,230 @@
+/**
+ * @name CLR_irisxirene
+ * @author irisxirene
+ * @version 1.0.0
+ * @description Soft navy & purple theme for Vencord by irisxirene, based on ClearVision v7. Edit the settings below to make it yours.
+ * @source https://github.com/irisxirene/CL-remastered-by-irisxirene
+ * @website https://irisxirene.github.io/CL-remastered-by-irisxirene
+ */
+
+/* CREDITS
+ * Based on ClearVision v7 by the ClearVision Team (Apache-2.0 license)
+ *   https://github.com/ClearVision/ClearVision-v7
+ *   ClearVision's styling is loaded from https://clearvision.github.io by CLR_irisxirene-core.css.
+ * "Read All" button: Vencord's ReadAllNotificationsButton plugin (only restyled here).
+ */
+
+/* Loads all the styling. Don't remove this line.
+ * (backup link if GitHub Pages is ever down:
+ *  https://cdn.jsdelivr.net/gh/irisxirene/CL-remastered-by-irisxirene@main/CLR_irisxirene-core.css) */
+@import url("https://irisxirene.github.io/CL-remastered-by-irisxirene/CLR_irisxirene-core.css");
+
+/* =====================================================================
+ * SETTINGS
+ * Change a value, save, then press Ctrl+R in Discord.
+ * Delete any line to go back to its default.
+ * ===================================================================== */
+:root {
+  /* ---------- YOUR NAME (top-left of the title bar) ---------- */
+  --watermark-name: "irisxirene"; /* keep the quotes; emoji work too, e.g. "irisxirene ✿" */
+  --watermark-tag: ""; /* small text after the name, e.g. "♡" or "v1"; "" for nothing */
+  --watermark-animation: clr-shimmer; /* clr-shimmer = flowing gradient | none = still */
+  --watermark-speed: 6s; /* time for one shimmer loop; bigger = slower */
+  --watermark-badge: 1px; /* outline around the name; 0px = no outline */
+
+  /* ---------- LAYOUT (floating window & cards) ---------- */
+  --window-gap: 16px; /* space between the app and the window edges; 0px = full screen */
+  --window-radius: 14px; /* app window corners */
+  --window-blur: 6px; /* blur of the background inside the window; 0px = sharp */
+  --panel-gap: 8px; /* space around the floating cards (user panel, member list, profile) */
+  --panel-radius: 12px; /* card corners */
+  --button-radius: 999px; /* 999px = pill buttons | 4px = Discord default */
+
+  /* ---------- CHAT BOX ---------- */
+  --chatbox-placeholder: "Say something nice ✿"; /* text shown in an empty message box */
+  --chatbox-placeholder-original: 0; /* Discord's "Message @someone": 0 = hidden | 1em = shown
+                                        (to get Discord's text back: set this to 1em AND the line above to "") */
+  --chatbox-background: transparent; /* message box fill; ClearVision look: var(--hsl-input-shading) */
+  --chatbox-outline: transparent; /* outline around the box; e.g. var(--window-border) = faint line */
+  --chatbox-focus-glow: transparent; /* glow while typing; e.g. var(--main-color) = ClearVision glow */
+
+  /* ---------- VOICE & CALL ANIMATIONS (set any to none to turn it off) ---------- */
+  --voice-user-animation: clr-slide-in; /* people slide into a voice channel's list */
+  --voice-speaking-animation: clr-speak; /* breathing ring around speaking avatars */
+  --voice-speaking-glow: var(--main-color); /* that ring's color */
+  --voice-panel-animation: clr-slide-up; /* "Voice Connected" card rises in */
+  --call-tile-animation: clr-tile-in; /* video/stream tiles spring in */
+  --call-tile-radius: 14px; /* video/stream tile corners */
+  --call-speaking-glow: var(--main-color); /* edge glow on the speaking person's tile */
+  --live-badge-animation: clr-live; /* LIVE badge glow pulse */
+
+  /* ---------- VOICE / VIDEO CALL BAR ---------- */
+  --call-bar-background: var(--main-color); /* the pill holding the call buttons;
+                                               e.g. linear-gradient(90deg, var(--main-color), var(--accent-navy)) */
+  --call-bar-border: 2px; /* colored rim around the buttons; 0px = none, 6px = thick */
+  --call-button-hover: rgba(255, 255, 255, 0.15); /* circle behind a button on hover */
+  --call-disconnect-background: var(--danger-color); /* hang-up button; transparent = blends into the bar */
+
+  /* ---------- COLORS ---------- */
+  --main-color: #826aa7; /* buttons, links, highlights, glow */
+  --hover-color: #6b5590; /* hover version of main color (best a bit darker) */
+  --accent-navy: #374a76; /* selected channel gradient end */
+  --accent-sky: #7babdd; /* name shimmer, Read All button */
+  --accent-frost: #dfe8f1; /* name shimmer */
+  --success-color: #7fcfa8; /* green buttons */
+  --danger-color: #e07a8f; /* red buttons */
+
+  /* ---------- STATUS COLORS ---------- */
+  --online-color: #7fcfa8;
+  --idle-color: #f5c38b;
+  --dnd-color: #e07a8f;
+  --streaming-color: #826aa7;
+  --offline-color: #8a96ad;
+
+  /* ---------- BACKGROUND ---------- */
+  /* Default: painted from the palette (purple glow top-left, sky glow bottom-right, navy base).
+   * To use a picture, replace the whole --background-image block with one line:
+   *   --background-image: url(https://your-image-link.jpg);   (must be https://) */
+  --background-image:
+    radial-gradient(ellipse 70% 60% at 12% 15%, rgba(130, 106, 167, 0.95), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 90% 85%, rgba(123, 171, 221, 0.75), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 60% 45%, rgba(223, 232, 241, 0.18), transparent 70%),
+    linear-gradient(135deg, #374a76, #2b3a5e 55%, #374a76);
+  --background-position: center; /* e.g. center, top, 30% 70% */
+  --background-size: cover; /* cover = fill screen | contain = whole image visible */
+  --background-filter: saturate(calc(var(--saturation-factor, 1) * 1)); /* e.g. blur(4px) brightness(0.8) */
+  --user-popout-image: var(--background-image); /* profile popout background (not for Nitro users) */
+  --user-modal-image: var(--background-image); /* full profile background (not for Nitro users) */
+
+  /* ---------- FONTS (must be installed on your PC) ---------- */
+  --main-font: 'Nunito', 'gg sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --code-font: Consolas, 'gg mono', 'Liberation Mono', Menlo, Courier, monospace;
+
+  /* ---------- CHANNELS ---------- */
+  --channel-selected-bg: linear-gradient(90deg, var(--main-color), var(--accent-navy)); /* flat: var(--main-color) */
+  --channel-unread: var(--main-color); /* unread channel name color */
+
+  /* ---------- CHANNEL LIST ---------- */
+  --channel-radius: 999px; /* channel row shape; 999px = pill | 4px = ClearVision default */
+  --channel-hover-nudge: 4px; /* row slides right on hover; 0px = off */
+  --channel-hover-icon-color: var(--main-color); /* # icon color + glow on hover */
+  --channel-icon-size: 16px; /* # / speaker icons; 18px = ClearVision default */
+  --channel-icon-opacity: 0.5; /* icon strength when not hovered: 1 = normal | 0 = invisible */
+  --channel-marker-color: var(--accent-sky); /* glowing marker on the selected channel; transparent = off */
+  --channel-unread-dot: var(--accent-sky); /* dot on unread channels; transparent = off */
+  --channel-unread-dot-animation: clr-pulse; /* clr-pulse = gentle pulse | none = still */
+  --channel-unread-pill-opacity: 0; /* Discord's white unread bar on the left: 0 = hidden | 1 = shown */
+  --category-color-1: var(--main-color); /* category name gradient (e.g. "IMPORTANT")... */
+  --category-color-2: var(--accent-sky); /* ...set both the same for a single color */
+  --category-animation: none; /* none = still | clr-shimmer = slowly flowing gradient */
+
+  /* ---------- MENUS, TOOLTIPS, EMOJI PICKER ---------- */
+  --glass-blur: 12px; /* frosted blur behind menus/tooltips/picker; 0px = no blur */
+  --menu-radius: 14px; /* right-click menu & picker corners */
+  --menu-hover-1: var(--main-color); /* hovered menu item pill: gradient start... */
+  --menu-hover-2: var(--accent-navy); /* ...and end (set both the same for a flat color) */
+  --popout-animation: clr-zoom-in; /* menus/picker grow in: clr-zoom-in | none */
+
+  /* ---------- MENTIONS & REACTIONS ---------- */
+  --mention-wash: rgba(130, 106, 167, 0.25); /* tint on messages that ping you; last number = strength */
+  --mention-glow: var(--main-color); /* glow on the ping bar; transparent = off */
+  --reaction-radius: 999px; /* reaction chips; 999px = pill | 8px = Discord default */
+  --reaction-glow: var(--main-color); /* glow on reactions you added; transparent = off */
+
+  /* ---------- SCROLLBARS ---------- */
+  --scrollbar-size: 8px; /* thickness */
+  --scrollbar-color: var(--main-color); /* color while hovering */
+  --scrollbar-idle-color: transparent; /* color when not hovering; transparent = hidden until hover */
+
+  /* ---------- SHAPES ---------- */
+  --embed-radius: 12px; /* link/bot embed corners; 4px = Discord default */
+  --chatbox-radius: 20px; /* message box corners; 8px = Discord default */
+  --selection-color: rgba(130, 106, 167, 0.45); /* highlighted text */
+
+  /* ---------- EFFECTS ---------- */
+  --message-animation: clr-pop-in; /* clr-pop-in = fade in | none = off */
+  --message-hover-bar: var(--main-color); /* bar left of hovered message; transparent = off */
+  --server-hover-scale: 1.08; /* server icon grow on hover; 1 = off */
+  --server-hover-glow: var(--main-color); /* server icon glow on hover; transparent = off */
+  --button-hover-lift: -1px; /* buttons rise on hover; 0px = off */
+
+  /* ---------- SERVER LIST ---------- */
+  --discover-add-display: none; /* "Discover" & "Add a Server": none = hidden | flex = shown */
+  --readall-position: fixed; /* Read All button: fixed = pinned at bottom | static = original spot */
+  --readall-background: linear-gradient(135deg, var(--main-color), var(--accent-sky));
+}
+
+/* =====================================================================
+ * SHADING & TEXT, per Discord appearance (Settings > Appearance)
+ * Shading = tint over the background. Last number = strength (0 to 1):
+ * raise it if text is hard to read, lower it to see more background.
+ *   background-shading = whole app, including the gap around the window
+ *   window-shading     = extra tint inside the floating window
+ *   panel-shading      = floating cards (user panel, member list, search pill)
+ *   glass-background   = frosted menus, tooltips and emoji/GIF picker
+ * ===================================================================== */
+
+/* LIGHT */
+:is(.theme-light, .theme-dark .theme-light) {
+  --background-shading: rgba(223, 232, 241, 0.5);
+  --card-shading: rgba(210, 219, 234, 0.45);
+  --popout-shading: rgba(223, 232, 241, 0.85);
+  --modal-shading: rgba(223, 232, 241, 0.7);
+  --input-shading: rgba(55, 74, 118, 0.12);
+  --normal-text: #374a76;
+  --muted-text: #66779c;
+  --window-shading: rgba(223, 232, 241, 0.35);
+  --panel-shading: rgba(223, 232, 241, 0.6);
+  --window-border: rgba(55, 74, 118, 0.15); /* thin outline around window & cards */
+  --glass-background: rgba(223, 232, 241, 0.6); /* menus, tooltips, emoji picker */
+}
+
+/* ASH */
+:is(.theme-dark, .theme-light .theme-dark) {
+  --background-shading: rgba(37, 50, 80, 0.5);
+  --card-shading: rgba(37, 50, 80, 0.3);
+  --popout-shading: rgba(37, 50, 80, 0.78);
+  --modal-shading: rgba(37, 50, 80, 0.55);
+  --input-shading: rgba(223, 232, 241, 0.07);
+  --normal-text: #dfe8f1;
+  --muted-text: #aab7cf;
+  --window-shading: rgba(20, 27, 45, 0.35);
+  --panel-shading: rgba(15, 20, 33, 0.55);
+  --window-border: rgba(223, 232, 241, 0.08); /* thin outline around window & cards */
+  --glass-background: rgba(25, 33, 55, 0.6); /* menus, tooltips, emoji picker */
+}
+
+/* DARK */
+:is(.theme-darker, .theme-light .theme-darker) {
+  --background-shading: rgba(26, 35, 57, 0.62);
+  --card-shading: rgba(26, 35, 57, 0.35);
+  --popout-shading: rgba(26, 35, 57, 0.82);
+  --modal-shading: rgba(26, 35, 57, 0.62);
+  --input-shading: rgba(223, 232, 241, 0.07);
+  --normal-text: #dfe8f1;
+  --muted-text: #9fadc7;
+  --window-shading: rgba(15, 20, 33, 0.45);
+  --panel-shading: rgba(10, 14, 24, 0.6);
+  --window-border: rgba(223, 232, 241, 0.08); /* thin outline around window & cards */
+  --glass-background: rgba(18, 24, 40, 0.68); /* menus, tooltips, emoji picker */
+}
+
+/* ONYX */
+:is(.theme-midnight, .theme-light .theme-midnight) {
+  --background-shading: rgba(15, 20, 33, 0.8);
+  --card-shading: rgba(15, 20, 33, 0.42);
+  --popout-shading: rgba(15, 20, 33, 0.88);
+  --modal-shading: rgba(15, 20, 33, 0.7);
+  --input-shading: rgba(223, 232, 241, 0.06);
+  --normal-text: #d2dbea;
+  --muted-text: #8f9db8;
+  --window-shading: rgba(8, 10, 18, 0.55);
+  --panel-shading: rgba(5, 7, 12, 0.7);
+  --window-border: rgba(223, 232, 241, 0.06); /* thin outline around window & cards */
+  --glass-background: rgba(8, 10, 18, 0.75); /* menus, tooltips, emoji picker */
+}
+
+/* =====================================================================
+ * YOUR OWN CSS
+ * Anything below here overrides the theme.
+ * ===================================================================== */

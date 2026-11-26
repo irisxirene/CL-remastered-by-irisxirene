@@ -1,0 +1,754 @@
+/*
+ * CLR_irisxirene - core styles
+ *
+ * CREDITS: based on ClearVision v7 by the ClearVision Team (Apache-2.0 license)
+ *   https://github.com/ClearVision/ClearVision-v7
+ *   The two @imports below load ClearVision's own hosted CSS; this file builds on top of it.
+ *
+ * This file holds all the styling and is loaded by CLR_irisxirene.theme.css.
+ * You don't need to edit it: every setting below can be changed in CLR_irisxirene.theme.css.
+ * The values here are only defaults, used for any setting missing from that file.
+ */
+
+@import url("https://clearvision.github.io/ClearVision-v7/main.css");
+@import url("https://clearvision.github.io/ClearVision-v7/vencord.css");
+
+/* =====================================================================
+ * DEFAULT SETTINGS
+ * ===================================================================== */
+:root {
+  /* palette */
+  --main-color: #826aa7;
+  --hover-color: #6b5590;
+  --success-color: #7fcfa8;
+  --danger-color: #e07a8f;
+  --accent-navy: #374a76;
+  --accent-sky: #7babdd;
+  --accent-frost: #dfe8f1;
+
+  /* status */
+  --online-color: #7fcfa8;
+  --idle-color: #f5c38b;
+  --dnd-color: #e07a8f;
+  --streaming-color: #826aa7;
+  --offline-color: #8a96ad;
+
+  /* background */
+  --background-shading-percent: 100%;
+  --background-image:
+    radial-gradient(ellipse 70% 60% at 12% 15%, rgba(130, 106, 167, 0.95), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 90% 85%, rgba(123, 171, 221, 0.75), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 60% 45%, rgba(223, 232, 241, 0.18), transparent 70%),
+    linear-gradient(135deg, #374a76, #2b3a5e 55%, #374a76);
+  --background-position: center;
+  --background-size: cover;
+  --background-attachment: fixed;
+  --background-filter: saturate(calc(var(--saturation-factor, 1) * 1));
+
+  --user-popout-image: var(--background-image);
+  --user-popout-position: var(--background-position);
+  --user-popout-size: var(--background-size);
+  --user-popout-attachment: var(--background-attachment);
+  --user-popout-filter: var(--background-filter);
+
+  --user-modal-image: var(--background-image);
+  --user-modal-position: var(--background-position);
+  --user-modal-size: var(--background-size);
+  --user-modal-attachment: var(--background-attachment);
+  --user-modal-filter: var(--background-filter);
+
+  /* home icon */
+  --home-icon: url(https://clearvision.github.io/icons/discord.svg);
+  --home-size: cover;
+
+  /* fonts */
+  --main-font: 'Nunito', 'gg sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --code-font: Consolas, 'gg mono', 'Liberation Mono', Menlo, Courier, monospace;
+
+  /* channels */
+  --channel-normal: var(--interactive-text-default);
+  --channel-muted: var(--interactive-muted);
+  --channel-hover: var(--interactive-text-hover);
+  --channel-selected: var(--interactive-text-active);
+  --channel-selected-bg: linear-gradient(90deg, var(--main-color), var(--accent-navy));
+  --channel-unread: var(--main-color);
+  --channel-unread-hover: var(--hover-color);
+
+  --focus-color: var(--main-color);
+
+  /* watermark */
+  --watermark-name: "CLR_irisxirene";
+  --watermark-tag: "";
+  --watermark-animation: clr-shimmer;
+  --watermark-speed: 6s;
+
+  /* layout */
+  --window-gap: 16px;
+  --window-radius: 14px;
+  --window-blur: 6px;
+  --panel-gap: 8px;
+  --panel-radius: 12px;
+  --button-radius: 999px;
+  --watermark-badge: 1px;
+
+  /* chat box */
+  --chatbox-placeholder: "Say something nice ✿";
+  --chatbox-placeholder-original: 0;
+  --chatbox-background: transparent;
+  --chatbox-outline: transparent;
+  --chatbox-focus-glow: transparent;
+
+  /* channel list */
+  --channel-radius: 999px;
+  --channel-hover-nudge: 4px;
+  --channel-hover-icon-color: var(--main-color);
+  --channel-icon-size: 16px;
+  --channel-icon-opacity: 0.5;
+  --channel-marker-color: var(--accent-sky);
+  --channel-unread-dot: var(--accent-sky);
+  --channel-unread-dot-animation: clr-pulse;
+  --channel-unread-pill-opacity: 0;
+  --category-color-1: var(--main-color);
+  --category-color-2: var(--accent-sky);
+  --category-animation: none;
+
+  /* menus, tooltips, pickers */
+  --glass-blur: 12px;
+  --menu-radius: 14px;
+  --menu-hover-1: var(--main-color);
+  --menu-hover-2: var(--accent-navy);
+  --popout-animation: clr-zoom-in;
+
+  /* mentions & reactions */
+  --mention-wash: rgba(130, 106, 167, 0.25);
+  --mention-glow: var(--main-color);
+  --reaction-radius: 999px;
+  --reaction-glow: var(--main-color);
+
+  /* scrollbars */
+  --scrollbar-size: 8px;
+  --scrollbar-color: var(--main-color);
+  --scrollbar-idle-color: transparent;
+
+  /* voice & call animations */
+  --voice-user-animation: clr-slide-in;
+  --voice-speaking-animation: clr-speak;
+  --voice-speaking-glow: var(--main-color);
+  --voice-panel-animation: clr-slide-up;
+  --call-tile-animation: clr-tile-in;
+  --call-tile-radius: 14px;
+  --call-speaking-glow: var(--main-color);
+  --live-badge-animation: clr-live;
+
+  /* voice / video call bar */
+  --call-bar-background: var(--main-color);
+  --call-bar-border: 2px;
+  --call-button-hover: rgba(255, 255, 255, 0.15);
+  --call-disconnect-background: var(--danger-color);
+
+  /* shapes */
+  --embed-radius: 12px;
+  --chatbox-radius: 20px;
+  --selection-color: rgba(130, 106, 167, 0.45);
+  --inline-code-bg: rgba(123, 171, 221, 0.18);
+
+  /* effects */
+  --message-animation: clr-pop-in;
+  --message-hover-bar: var(--main-color);
+  --server-hover-scale: 1.08;
+  --server-hover-glow: var(--main-color);
+  --button-hover-lift: -1px;
+
+  /* server list */
+  --discover-add-display: none;
+  --readall-position: fixed;
+  --readall-background: linear-gradient(135deg, var(--main-color), var(--accent-sky));
+}
+
+/* light */
+:is(.theme-light, .theme-dark .theme-light) {
+  --background-shading: rgba(223, 232, 241, 0.5);
+  --card-shading: rgba(210, 219, 234, 0.45);
+  --popout-shading: rgba(223, 232, 241, 0.85);
+  --modal-shading: rgba(223, 232, 241, 0.7);
+  --input-shading: rgba(55, 74, 118, 0.12);
+  --normal-text: #374a76;
+  --muted-text: #66779c;
+  --window-shading: rgba(223, 232, 241, 0.35);
+  --panel-shading: rgba(223, 232, 241, 0.6);
+  --window-border: rgba(55, 74, 118, 0.15);
+  --glass-background: rgba(223, 232, 241, 0.6);
+}
+/* ash */
+:is(.theme-dark, .theme-light .theme-dark) {
+  --background-shading: rgba(37, 50, 80, 0.5);
+  --card-shading: rgba(37, 50, 80, 0.3);
+  --popout-shading: rgba(37, 50, 80, 0.78);
+  --modal-shading: rgba(37, 50, 80, 0.55);
+  --input-shading: rgba(223, 232, 241, 0.07);
+  --normal-text: #dfe8f1;
+  --muted-text: #aab7cf;
+  --window-shading: rgba(20, 27, 45, 0.35);
+  --panel-shading: rgba(15, 20, 33, 0.55);
+  --window-border: rgba(223, 232, 241, 0.08);
+  --glass-background: rgba(25, 33, 55, 0.6);
+}
+/* dark */
+:is(.theme-darker, .theme-light .theme-darker) {
+  --background-shading: rgba(26, 35, 57, 0.62);
+  --card-shading: rgba(26, 35, 57, 0.35);
+  --popout-shading: rgba(26, 35, 57, 0.82);
+  --modal-shading: rgba(26, 35, 57, 0.62);
+  --input-shading: rgba(223, 232, 241, 0.07);
+  --normal-text: #dfe8f1;
+  --muted-text: #9fadc7;
+  --window-shading: rgba(15, 20, 33, 0.45);
+  --panel-shading: rgba(10, 14, 24, 0.6);
+  --window-border: rgba(223, 232, 241, 0.08);
+  --glass-background: rgba(18, 24, 40, 0.68);
+}
+/* onyx */
+:is(.theme-midnight, .theme-light .theme-midnight) {
+  --background-shading: rgba(15, 20, 33, 0.8);
+  --card-shading: rgba(15, 20, 33, 0.42);
+  --popout-shading: rgba(15, 20, 33, 0.88);
+  --modal-shading: rgba(15, 20, 33, 0.7);
+  --input-shading: rgba(223, 232, 241, 0.06);
+  --normal-text: #d2dbea;
+  --muted-text: #8f9db8;
+  --window-shading: rgba(8, 10, 18, 0.55);
+  --panel-shading: rgba(5, 7, 12, 0.7);
+  --window-border: rgba(223, 232, 241, 0.06);
+  --glass-background: rgba(8, 10, 18, 0.75);
+}
+
+/* =====================================================================
+ * STYLES
+ * Selectors match the stable start of Discord's class names (e.g. "embedFull_")
+ * rather than the full hashed name, so they survive most Discord updates.
+ * ===================================================================== */
+
+@keyframes clr-shimmer {
+  to { background-position: 200% center; }
+}
+@keyframes clr-pop-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes clr-pulse {
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+@keyframes clr-marker-in {
+  from { transform: translateY(-50%) scaleY(0); }
+}
+@keyframes clr-zoom-in {
+  from { opacity: 0; transform: scale(0.95); }
+}
+@keyframes clr-slide-in {
+  from { opacity: 0; transform: translateX(-12px); }
+}
+@keyframes clr-slide-up {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes clr-fade-in {
+  from { opacity: 0; }
+}
+@keyframes clr-tile-in {
+  from { opacity: 0; transform: scale(0.9); }
+}
+@keyframes clr-speak {
+  0%, 100% { box-shadow: 0 0 0 2px var(--voice-speaking-glow), 0 0 3px 0 var(--voice-speaking-glow); }
+  50% { box-shadow: 0 0 0 2px var(--voice-speaking-glow), 0 0 10px 2px var(--voice-speaking-glow); }
+}
+@keyframes clr-live {
+  50% { box-shadow: 0 0 10px 1px var(--danger-color); }
+}
+
+/* ---- details ---- */
+::selection {
+  background: var(--selection-color);
+}
+[class*="embedFull_"] {
+  border-radius: var(--embed-radius);
+}
+[class*="channelTextArea_"] {
+  border-radius: var(--chatbox-radius);
+}
+[class*="markup_"] code.inline {
+  border-radius: 6px;
+  background: var(--inline-code-bg);
+}
+/* 12. scrollbars: slim pill, only visible while you hover the area it scrolls */
+::-webkit-scrollbar-thumb {
+  border-radius: 999px !important;
+}
+[class*="scrollerBase_"]::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+[class*="scrollerBase_"]::-webkit-scrollbar-thumb {
+  border-width: 2px;
+  background-color: var(--scrollbar-idle-color);
+}
+[class*="scrollerBase_"]:hover::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-color);
+}
+[class*="scrollerBase_"]:hover::-webkit-scrollbar-thumb:active {
+  background-color: var(--hover-color);
+}
+
+/* ---- title bar watermark (replaces "ClearVision 7.0.1"; not on macOS) ---- */
+:is(.theme-dark, .theme-light):not(.platform-osx) [class*="bar_"] > [class*="leading_"]::before {
+  content: var(--watermark-name);
+  background: linear-gradient(90deg, var(--main-color), var(--accent-sky), var(--accent-frost), var(--main-color)) 0 center / 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--watermark-animation) var(--watermark-speed) linear infinite;
+  /* pill badge outline (width set by --watermark-badge; 0px = no badge) */
+  padding: 1px 10px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 var(--watermark-badge) rgba(223, 232, 241, 0.3);
+}
+:is(.theme-dark, .theme-light):not(.platform-osx) [class*="bar_"] > [class*="leading_"]::after {
+  content: var(--watermark-tag);
+}
+
+/* ---- Settings sidebar label (bottom of the settings menu; replaces "ClearVision 7.0.1", keeps the credit) ---- */
+html .info_C_Rpm7::after {
+  content: "CLR_irisxirene 1.0.0 · based on ClearVision 7";
+}
+
+/* ---- server icons: springy grow + glow ---- */
+[class*="blobContainer_"] {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+}
+[class*="blobContainer_"]:hover {
+  transform: scale(var(--server-hover-scale));
+  filter: drop-shadow(0 0 6px var(--server-hover-glow));
+}
+
+/* ---- messages ---- */
+/* only the newest message animates: Discord adds/removes messages while you scroll,
+ * and animating all of them makes scrolling stutter */
+[class*="messageListItem_"]:last-of-type {
+  animation: var(--message-animation) 0.25s ease-out;
+}
+[class*="messageListItem_"] > [class*="message_"] {
+  transition: box-shadow 0.15s ease;
+}
+[class*="messageListItem_"] > [class*="message_"]:hover {
+  box-shadow: inset 3px 0 0 var(--message-hover-bar);
+}
+
+/* ---- filled buttons: lift + glow ---- */
+[class*="lookFilled_"] {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+[class*="lookFilled_"]:hover:not(:disabled) {
+  transform: translateY(var(--button-hover-lift));
+  box-shadow: 0 4px 14px -4px var(--main-color);
+}
+[class*="lookFilled_"]:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ---- server list: Discover / Add a Server ---- */
+[class*="listItem_"]:has([class*="circleIconButton_"]) {
+  display: var(--discover-add-display) !important;
+}
+
+/* ---- server list: Read All button (Vencord ReadAllNotificationsButton plugin) ---- */
+:root .vc-ranb-button {
+  position: var(--readall-position);
+  z-index: 10;
+  bottom: calc(var(--custom-app-panels-height, 0px) + var(--panel-gap) + 12px);
+  left: calc((var(--custom-guild-list-width, 72px) - 48px) / 2);
+  width: 48px;
+  height: 48px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 16px;
+  background: var(--readall-background);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: normal;
+  text-align: center;
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.6);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+:root .vc-ranb-button:hover {
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 0 12px var(--main-color);
+}
+:root .vc-ranb-button:active {
+  transform: scale(0.94);
+}
+/* room at the end of the server list so the last servers scroll out from under the pinned button */
+/* (targets the server list's scroller directly - a :has() check on every scroller made chat scrolling slower) */
+:is(.guilds_pog62O, nav[class*="guilds_"]) [class*="scroller_"] {
+  padding-bottom: 64px;
+}
+
+/* =====================================================================
+ * FLOATING LAYOUT
+ * The app sits in a rounded, blurred "window" with a gap around it,
+ * and the side panels float as rounded cards inside it.
+ * ===================================================================== */
+
+/* ---- the window (everything below the title bar) ----
+ * Matched two ways: by Discord's current class name, and by structure
+ * (the "content_" box directly inside "base_" that holds the sidebar),
+ * so it keeps working if Discord renames the class. */
+:is(.content_pog62O, [class*="base_"] > [class*="content_"]:has(> [class*="sidebar_"])) {
+  margin: 0 var(--window-gap) var(--window-gap);
+  border-radius: var(--window-radius);
+  overflow: hidden;
+  background: var(--window-shading);
+  backdrop-filter: blur(var(--window-blur));
+  box-shadow: 0 0 0 1px var(--window-border), 0 12px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- user / voice panel (bottom-left): floating card ---- */
+[class*="sidebar_"] [class*="panels_"] {
+  left: var(--panel-gap);
+  bottom: var(--panel-gap);
+  width: calc(100% - 2 * var(--panel-gap));
+  border-radius: var(--panel-radius);
+  background: var(--panel-shading);
+  box-shadow: 0 0 0 1px var(--window-border);
+  overflow: hidden;
+}
+
+/* ---- channel / DM list: rounded corners ---- */
+[class*="sidebarList_"] {
+  border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+}
+
+/* ---- member list + DM profile panel (right side): floating cards ---- */
+[class*="membersWrap_"],
+.user-profile-sidebar-redesign {
+  box-sizing: border-box;
+  margin: var(--panel-gap);
+  max-height: calc(100% - 2 * var(--panel-gap));
+  border-radius: var(--panel-radius);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--window-border);
+}
+[class*="membersWrap_"] {
+  background: var(--panel-shading);
+}
+
+/* ---- "Find or start a conversation": pill ---- */
+[class*="searchBarComponent_"] {
+  border-radius: 999px;
+  justify-content: center;
+  text-align: center;
+  background: var(--panel-shading);
+}
+
+/* ---- buttons: pill-shaped ---- */
+[class*="lookFilled_"] {
+  border-radius: var(--button-radius);
+}
+
+/* ---- chat box: see-through, faint outline, ClearVision glow while typing ---- */
+[class*="channelTextArea_"] {
+  --channeltextarea-background: var(--chatbox-background); /* Discord's own inner background */
+  background-color: var(--chatbox-background);
+  box-shadow: 0 0 0 1px var(--chatbox-outline);
+}
+[class*="channelTextArea_"]:focus-within {
+  box-shadow: 0 0 2px 2px var(--chatbox-focus-glow);
+}
+[class*="channelTextArea_"] [class*="scrollableContainer_"] {
+  background-color: transparent;
+}
+
+/* ---- chat box: custom placeholder ----
+ * Not applied to locked channels, so "you can't send messages here" stays visible. */
+[class*="channelTextArea_"]:not([class*="channelTextAreaDisabled_"]) [class*="placeholder_"] {
+  font-size: var(--chatbox-placeholder-original);
+}
+[class*="channelTextArea_"]:not([class*="channelTextAreaDisabled_"]) [class*="placeholder_"]::after {
+  content: var(--chatbox-placeholder);
+  font-size: 1rem;
+}
+
+/* =====================================================================
+ * CHANNEL LIST
+ * Builds on ClearVision's channel styles (sliding selected background,
+ * lines beside category names). "a" is the channel's link element.
+ * ===================================================================== */
+
+/* pill-shaped rows (hover + selected background) */
+li[class*="containerDefault_"] a[class*="link_"] {
+  position: relative;
+  border-radius: var(--channel-radius);
+}
+li[class*="containerDefault_"] a[class*="link_"]::before {
+  border-radius: var(--channel-radius);
+}
+
+/* 1. hover: row content slides right, icon lights up */
+li[class*="containerDefault_"] a[class*="link_"] [class*="linkTop_"] {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+li[class*="containerDefault_"] a[class*="link_"]:hover [class*="linkTop_"] {
+  transform: translateX(var(--channel-hover-nudge));
+}
+
+/* 9. softer channel-type icons (#, speaker, ...) - full strength on hover / selected */
+li[class*="containerDefault_"] a[class*="link_"] [class*="iconContainer_"] [class*="icon_"] {
+  width: var(--channel-icon-size);
+  height: var(--channel-icon-size);
+  opacity: var(--channel-icon-opacity);
+  transition: opacity 0.15s ease, color 0.15s ease, filter 0.15s ease;
+}
+li[class*="containerDefault_"] a[class*="link_"]:hover [class*="iconContainer_"] [class*="icon_"] {
+  opacity: 1;
+  color: var(--channel-hover-icon-color);
+  filter: drop-shadow(0 0 4px var(--channel-hover-icon-color));
+}
+li[class*="containerDefault_"] [class*="modeSelected_"] a[class*="link_"] [class*="iconContainer_"] [class*="icon_"] {
+  opacity: 1;
+}
+
+/* 4. selected channel: small glowing marker on the left edge */
+li[class*="containerDefault_"] [class*="modeSelected_"] a[class*="link_"]::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 3px;
+  height: 50%;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--channel-marker-color);
+  box-shadow: 0 0 8px var(--channel-marker-color);
+  animation: clr-marker-in 0.3s ease-out;
+}
+
+/* 5. unread channel: pulsing dot on the right
+ * (skipped when the channel already shows a mention count) */
+li[class*="containerDefault_"] [class*="modeUnread"] a[class*="link_"]:not(:has([class*="numberBadge_"])) [class*="linkTop_"]::after {
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  margin: 0 6px 0 4px;
+  border-radius: 50%;
+  background: var(--channel-unread-dot);
+  box-shadow: 0 0 6px var(--channel-unread-dot);
+  animation: var(--channel-unread-dot-animation) 2s ease-in-out infinite;
+}
+/* Discord's own white unread bar on the left (replaced by the dot) */
+li[class*="containerDefault_"] [class*="unread_"] {
+  opacity: var(--channel-unread-pill-opacity);
+}
+
+/* 7. category names (e.g. "IMPORTANT") in a gradient */
+li[class*="containerDefault_"] [class*="mainContent_"] [class*="name_"] [class*="overflow_"] {
+  background: linear-gradient(90deg, var(--category-color-1), var(--category-color-2), var(--category-color-1)) 0 center / 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: var(--category-animation) 8s linear infinite;
+}
+
+/* =====================================================================
+ * MENUS, TOOLTIPS, PICKERS - frosted glass
+ * Menus are matched by role="menu" / role="menuitem", which Discord
+ * keeps stable for screen readers, instead of hashed class names.
+ * ===================================================================== */
+
+/* 1. frosted glass: right-click menus, tooltips, emoji / GIF / sticker picker */
+[role="menu"],
+[class*="tooltip_"],
+[class*="contentWrapper_"]:has(> [id$="-picker-tab-panel"]) {
+  background: var(--glass-background);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  box-shadow: 0 0 0 1px var(--window-border), 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+}
+[role="menu"],
+[class*="contentWrapper_"]:has(> [id$="-picker-tab-panel"]) {
+  border-radius: var(--menu-radius);
+}
+[class*="tooltip_"] {
+  border-radius: 10px;
+}
+/* the tooltip's little arrow can't match a see-through background, so hide it */
+[class*="tooltipPointer"] {
+  display: none;
+}
+
+/* 2. menu items: purple pill that sweeps in on hover (red "danger" items keep ClearVision's color) */
+[role^="menuitem"] {
+  border-radius: 999px;
+}
+[role^="menuitem"][class*="colorDefault_"] {
+  background-image: linear-gradient(90deg, var(--menu-hover-1), var(--menu-hover-2));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.2s ease;
+}
+[role^="menuitem"][class*="colorDefault_"][class*="focused_"] {
+  background-color: transparent;
+  background-size: 100% 100%;
+}
+
+/* 3. pop-in: menus and pickers grow in from 95% */
+[role="menu"],
+[class*="contentWrapper_"]:has(> [id$="-picker-tab-panel"]) {
+  animation: var(--popout-animation) 0.15s ease-out;
+}
+
+/* =====================================================================
+ * MESSAGES - mentions & reactions
+ * ===================================================================== */
+
+/* 4. messages that ping you: purple wash fading to the right + glowing bar */
+[class*="mentioned_"] {
+  background: linear-gradient(90deg, var(--mention-wash), transparent 70%);
+}
+[class*="mentioned_"]::before {
+  box-shadow: 0 0 8px var(--mention-glow);
+}
+
+/* 5. reactions: pills; yours glow; squish when clicked */
+:is([class*="reaction_"], [class*="reactionBtn_"]) {
+  border-radius: var(--reaction-radius);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+[class*="reaction_"][class*="reactionMe_"] {
+  box-shadow: 0 0 10px -2px var(--reaction-glow);
+}
+:is([class*="reaction_"], [class*="reactionBtn_"]):active {
+  transform: scale(0.88);
+}
+
+/* =====================================================================
+ * VOICE & CALL ANIMATIONS
+ * ===================================================================== */
+
+/* people in a voice channel (sidebar): slide in when they join */
+[class*="voiceUser_"] {
+  animation: var(--voice-user-animation) 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.15) both;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[class*="voiceUser_"]:hover {
+  transform: translateX(var(--channel-hover-nudge));
+}
+
+/* someone speaking: a ring that breathes around their avatar
+ * (Discord marks the speaking avatar with --status-speaking in its inline style) */
+[class*="voiceUser_"] [class*="avatar_"][style*="--status-speaking"] {
+  border-radius: 50%;
+  animation: var(--voice-speaking-animation) 1.2s ease-in-out infinite;
+}
+
+/* "Voice Connected" card: rises into the user panel when you connect */
+[class*="sidebar_"] [class*="panels_"] > * {
+  animation: var(--voice-panel-animation) 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.1) both;
+}
+
+/* call view: fades in when you open it */
+[class*="callContainer_"] {
+  animation: clr-fade-in 0.4s ease-out;
+}
+
+/* video & stream tiles: spring in, rounded */
+:is(.tile_7NOr2f, [class*="tile_"]:has(> [class*="tileChild_"])) {
+  border-radius: var(--call-tile-radius);
+  overflow: hidden;
+  animation: var(--call-tile-animation) 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+/* tile of whoever is speaking: purple edge instead of Discord's green
+ * (steady, not animated: redrawing a glow over live video every frame is costly) */
+[class*="border_"][class*="speaking"] {
+  border-radius: var(--call-tile-radius);
+  box-shadow: inset 0 0 0 2px var(--call-speaking-glow), inset 0 0 12px var(--call-speaking-glow);
+}
+
+/* LIVE badge on streams: gentle glow pulse */
+[class*="liveIndicator_"] {
+  border-radius: 999px;
+  animation: var(--live-badge-animation) 2s ease-in-out infinite;
+}
+
+/* =====================================================================
+ * VOICE / VIDEO CALL BAR
+ * All controls sit on one rounded pill in the accent color,
+ * instead of separate dark boxes.
+ * ===================================================================== */
+
+/* the bar itself (matched by current class name, or as the wrapper directly holding the button groups) */
+:is(.wrapper_9bvEB0, [class*="wrapper_"]:has(> [class*="buttonSection_"])) {
+  background: var(--call-bar-background);
+  border-radius: 999px;
+  padding: var(--call-bar-border); /* thickness of the colored rim around the buttons */
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* button groups (mic + arrow, camera + arrow, ...): no separate boxes */
+[class*="buttonSection_"] {
+  background: none;
+  border-radius: 999px;
+}
+
+/* the plain buttons: transparent on the bar, light circle on hover */
+[class*="centerButton_"][class*="primaryDark_"] {
+  background-color: transparent;
+  border-radius: 999px;
+}
+[class*="centerButton_"][class*="primaryDark_"]:hover {
+  background-color: var(--call-button-hover);
+}
+/* buttons Discord colors on purpose (screen share on, muted, ...): keep their color, just round */
+[class*="centerButton_"] {
+  border-radius: 999px;
+}
+[class*="buttonSection_"] [class*="contextMenuContainer_"] {
+  border-radius: 999px;
+}
+
+/* hang up */
+[class*="colorable_"][class*="disconnect_"] {
+  background-color: var(--call-disconnect-background);
+  border-radius: 999px;
+}
+
+/* ---- respect "Reduce Motion" (Discord Accessibility setting or OS setting) ---- */
+.reduce-motion :is([class*="messageListItem_"], [class*="blobContainer_"], [class*="lookFilled_"], .vc-ranb-button, [class*="linkTop_"], [class*="overflow_"], [role="menu"], [class*="contentWrapper_"], [class*="reaction_"], [class*="reactionBtn_"], [class*="voiceUser_"], [class*="voiceUser_"] [class*="avatar_"], [class*="panels_"] > *, [class*="callContainer_"], [class*="tile_"], [class*="border_"][class*="speaking"], [class*="liveIndicator_"]),
+.reduce-motion [class*="leading_"]::before,
+.reduce-motion [class*="linkTop_"]::after {
+  animation: none !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="messageListItem_"],
+  [class*="leading_"]::before,
+  [class*="blobContainer_"],
+  [class*="lookFilled_"],
+  .vc-ranb-button,
+  [class*="linkTop_"],
+  [class*="linkTop_"]::after,
+  [class*="overflow_"],
+  [role="menu"],
+  [class*="contentWrapper_"],
+  [class*="reaction_"],
+  [class*="reactionBtn_"],
+  [class*="voiceUser_"],
+  [class*="voiceUser_"] [class*="avatar_"],
+  [class*="panels_"] > *,
+  [class*="callContainer_"],
+  [class*="tile_"],
+  [class*="border_"][class*="speaking"],
+  [class*="liveIndicator_"] {
+    animation: none !important;
+    transform: none !important;
+  }
+}
