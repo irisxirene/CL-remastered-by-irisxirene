@@ -76,6 +76,13 @@
   --call-tile-radius: 14px; /* video/stream tile corners */
   --call-speaking-glow: var(--main-color); /* edge glow on the speaking person's tile */
   --live-badge-animation: clr-live; /* LIVE badge glow pulse */
+  --voice-connected-icon-animation: clr-sound; /* speaker icon of the channel you're in pulses */
+  --voice-speaking-name: var(--accent-sky); /* name color of people talking */
+  --voice-icon-animation: clr-pop; /* mute/deafen icons pop in */
+  --voice-status-animation: clr-blink; /* "Connecting..." blinks */
+  --call-button-hover-scale: 1.08; /* call bar buttons grow on hover; 1 = off */
+  --call-avatar-animation: clr-avatar-talk; /* camera-off avatar pulses while talking */
+  --call-tile-hover: rgba(123, 171, 221, 0.6); /* outline on hovered call tiles; transparent = off */
 
   /* ---------- VOICE / VIDEO CALL BAR ---------- */
   --call-bar-background: var(--main-color); /* the pill holding the call buttons;

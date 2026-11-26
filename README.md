@@ -1,6 +1,6 @@
 # CLR_irisxirene
 
-A soft navy & purple theme for [Vencord](https://vencord.dev) by **irisxirene**, based on [ClearVision v7](https://github.com/ClearVision/ClearVision-v7) and Chillax.
+A soft navy & purple theme for [Vencord](https://vencord.dev) by **irisxirene**, based on [ClearVision v7](https://github.com/ClearVision/ClearVision-v7), with a layout inspired by Chillax.
 
 It keeps ClearVision's chat style and adds a floating-window layout, frosted-glass menus, a pastel palette and gentle animations, all of which you can tweak or switch off from one settings file.
 
@@ -15,7 +15,7 @@ It keeps ClearVision's chat style and adds a floating-window layout, frosted-gla
 - **See-through message box** with your own placeholder text
 - **Channel list**: pill rows, hover slide, glowing marker on the selected channel, pulsing unread dot, gradient category names
 - **Frosted-glass** right-click menus, tooltips and emoji picker, with a sliding hover pill
-- **Voice & calls**: one pill-shaped call bar, people sliding into voice channels, a breathing ring around whoever is speaking, video tiles that spring in
+- **Voice & calls**: one pill-shaped call bar with springy buttons, people sliding into voice channels, a breathing ring and glowing name for whoever is speaking, mute/deafen icons that pop in, a pulsing speaker icon on the channel you're in, video tiles that spring in
 - **Small touches**: ping highlight, pill reactions, auto-hiding scrollbars, pinned *Read All* button, hidden *Discover* / *Add a Server* buttons
 - **People**: member list hover slide with a glowing avatar, status-colored glow on member and DM avatars, profile popouts with a gradient border
 - **Polish**: rounded code blocks, glowing reply lines, bouncing palette-colored typing dots, glowing backdrop on opened server folders
@@ -61,4 +61,5 @@ To use a picture as the background, replace the `--background-image` block with:
 ## Credits
 
 - Based on [ClearVision v7](https://github.com/ClearVision/ClearVision-v7) by the ClearVision Team (Apache-2.0 license). ClearVision's CSS is loaded from their hosted files, not copied into this repo.
+- Layout (floating window, pill inputs, one-pill call bar) inspired by the Chillax theme. No Chillax code is used; all styles here are written from scratch.
 - The *Read All* button comes from Vencord's **ReadAllNotificationsButton** plugin; this theme only restyles it.

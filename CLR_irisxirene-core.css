@@ -158,6 +158,13 @@
   --call-tile-radius: 14px;
   --call-speaking-glow: var(--main-color);
   --live-badge-animation: clr-live;
+  --voice-connected-icon-animation: clr-sound;
+  --voice-speaking-name: var(--accent-sky);
+  --voice-icon-animation: clr-pop;
+  --voice-status-animation: clr-blink;
+  --call-button-hover-scale: 1.08;
+  --call-avatar-animation: clr-avatar-talk;
+  --call-tile-hover: rgba(123, 171, 221, 0.6);
 
   /* voice / video call bar */
   --call-bar-background: var(--main-color);
@@ -281,6 +288,23 @@
 @keyframes clr-dot-bounce {
   0%, 60%, 100% { transform: translateY(0); opacity: 1; }
   30% { transform: translateY(-3px); opacity: 0.7; }
+}
+@keyframes clr-sound {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+@keyframes clr-pop {
+  from { transform: scale(0); opacity: 0; }
+}
+@keyframes clr-blink {
+  50% { opacity: 0.35; }
+}
+@keyframes clr-glow-once {
+  from { text-shadow: 0 0 10px currentColor; }
+}
+@keyframes clr-avatar-talk {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
 }
 @keyframes clr-live {
   50% { box-shadow: 0 0 10px 1px var(--danger-color); }
@@ -791,6 +815,66 @@ li[class*="containerDefault_"] [class*="mainContent_"] [class*="name_"] [class*=
   box-shadow: inset 0 0 0 2px var(--call-speaking-glow), inset 0 0 12px var(--call-speaking-glow);
 }
 
+/* voice channel you're connected to: its speaker icon pulses like sound */
+li[class*="containerDefault_"] [class*="modeConnected_"] a[class*="link_"] [class*="iconContainer_"] [class*="icon_"] {
+  opacity: 1;
+  animation: var(--voice-connected-icon-animation) 1.6s ease-in-out infinite;
+}
+
+/* names of people talking light up */
+[class*="voiceUser_"] [class*="username_"] {
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+[class*="voiceUser_"] [class*="usernameSpeaking_"] {
+  color: var(--voice-speaking-name);
+  text-shadow: 0 0 6px var(--voice-speaking-name);
+}
+
+/* mute / deafen / camera / streaming icons beside people pop in when they appear */
+[class*="voiceUser_"] [class*="icons_"] svg {
+  animation: var(--voice-icon-animation) 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* "Voice Connected": glows once on connect, blinks softly while connecting */
+[class*="rtcConnectionStatusConnected_"] {
+  animation: clr-glow-once 1.2s ease-out;
+}
+[class*="rtcConnectionStatusConnecting_"] {
+  animation: var(--voice-status-animation) 1s ease-in-out infinite;
+}
+
+/* call bar buttons: spring on hover, squish on press; the hang-up phone tilts */
+[class*="centerButton_"] {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease;
+}
+[class*="centerButton_"]:hover {
+  transform: scale(var(--call-button-hover-scale));
+}
+[class*="centerButton_"]:active {
+  transform: scale(0.92);
+}
+[class*="disconnect_"] svg {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[class*="disconnect_"]:hover svg {
+  transform: rotate(-14deg);
+}
+
+/* call view: camera-off avatar pulses while that person talks */
+[class*="tile_"]:has([class*="border_"][class*="speaking"]) [class*="avatarWrapper_"] {
+  animation: var(--call-avatar-animation) 1.2s ease-in-out infinite;
+}
+
+/* call view: hovered tile gets a soft outline */
+:is(.tile_7NOr2f, [class*="tile_"]:has(> [class*="tileChild_"])) {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: outline-color 0.2s ease;
+}
+:is(.tile_7NOr2f, [class*="tile_"]:has(> [class*="tileChild_"])):hover {
+  outline-color: var(--call-tile-hover);
+}
+
 /* LIVE badge on streams: gentle glow pulse */
 [class*="liveIndicator_"] {
   border-radius: 999px;
@@ -840,7 +924,7 @@ li[class*="containerDefault_"] [class*="mainContent_"] [class*="name_"] [class*=
 }
 
 /* ---- respect "Reduce Motion" (Discord Accessibility setting or OS setting) ---- */
-.reduce-motion :is([class*="messageListItem_"], [class*="blobContainer_"], [class*="lookFilled_"], .vc-ranb-button, [class*="linkTop_"], [class*="overflow_"], [role="menu"], [class*="contentWrapper_"], [class*="reaction_"], [class*="reactionBtn_"], [class*="voiceUser_"], [class*="voiceUser_"] [class*="avatar_"], [class*="panels_"] > *, [class*="callContainer_"], [class*="tile_"], [class*="border_"][class*="speaking"], [class*="liveIndicator_"], [class*="memberInner_"], [class*="dots_"] circle, [class*="dots_"] [class*="dot_"]),
+.reduce-motion :is([class*="messageListItem_"], [class*="blobContainer_"], [class*="lookFilled_"], .vc-ranb-button, [class*="linkTop_"], [class*="overflow_"], [role="menu"], [class*="contentWrapper_"], [class*="reaction_"], [class*="reactionBtn_"], [class*="voiceUser_"], [class*="voiceUser_"] [class*="avatar_"], [class*="panels_"] > *, [class*="callContainer_"], [class*="tile_"], [class*="border_"][class*="speaking"], [class*="liveIndicator_"], [class*="memberInner_"], [class*="dots_"] circle, [class*="dots_"] [class*="dot_"], [class*="modeConnected_"] [class*="icon_"], [class*="voiceUser_"] svg, [class*="rtcConnectionStatus"], [class*="centerButton_"], [class*="disconnect_"] svg, [class*="avatarWrapper_"]),
 .reduce-motion [class*="leading_"]::before,
 .reduce-motion [class*="linkTop_"]::after {
   animation: none !important;
@@ -868,7 +952,13 @@ li[class*="containerDefault_"] [class*="mainContent_"] [class*="name_"] [class*=
   [class*="liveIndicator_"],
   [class*="memberInner_"],
   [class*="dots_"] circle,
-  [class*="dots_"] [class*="dot_"] {
+  [class*="dots_"] [class*="dot_"],
+  [class*="modeConnected_"] [class*="icon_"],
+  [class*="voiceUser_"] svg,
+  [class*="rtcConnectionStatus"],
+  [class*="centerButton_"],
+  [class*="disconnect_"] svg,
+  [class*="tile_"] [class*="avatarWrapper_"] {
     animation: none !important;
     transform: none !important;
   }
