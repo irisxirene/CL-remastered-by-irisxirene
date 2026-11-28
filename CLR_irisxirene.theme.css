@@ -158,6 +158,7 @@
   --reaction-glow: var(--main-color); /* glow on reactions you added; transparent = off */
 
   /* ---------- SCROLLBARS ---------- */
+  --scrollbars: hidden; /* hidden = no scrollbars (scroll with wheel / touchpad / Page Up-Down) | visible = slim bars below */
   --scrollbar-size: 8px; /* thickness */
   --scrollbar-color: var(--main-color); /* color while hovering */
   --scrollbar-idle-color: transparent; /* color when not hovering; transparent = hidden until hover */

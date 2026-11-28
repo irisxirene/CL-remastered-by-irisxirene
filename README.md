@@ -16,7 +16,7 @@ It keeps ClearVision's chat style and adds a floating-window layout, frosted-gla
 - **Channel list**: pill rows, hover slide, glowing marker on the selected channel, pulsing unread dot, gradient category names
 - **Frosted-glass** right-click menus, tooltips and emoji picker, with a sliding hover pill
 - **Voice & calls**: one pill-shaped call bar with springy buttons, people sliding into voice channels, a breathing ring and glowing name for whoever is speaking, mute/deafen icons that pop in, a pulsing speaker icon on the channel you're in, video tiles that spring in
-- **Small touches**: ping highlight, pill reactions, auto-hiding scrollbars, pinned *Read All* button, hidden *Discover* / *Add a Server* buttons
+- **Small touches**: ping highlight, pill reactions, hidden scrollbars (or slim auto-hiding ones), pinned *Read All* button, hidden *Discover* / *Add a Server* buttons
 - **People**: member list hover slide with a glowing avatar, status-colored glow on member and DM avatars, profile popouts with a gradient border
 - **Polish**: rounded code blocks, glowing reply lines, bouncing palette-colored typing dots, glowing backdrop on opened server folders
 - Works with all four Discord appearances (Light, Ash, Dark, Onyx) and respects **Reduce Motion**

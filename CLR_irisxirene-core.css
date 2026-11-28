@@ -126,6 +126,7 @@
   --reaction-glow: var(--main-color);
 
   /* scrollbars */
+  --scrollbars: hidden;
   --scrollbar-size: 8px;
   --scrollbar-color: var(--main-color);
   --scrollbar-idle-color: transparent;
@@ -341,6 +342,19 @@
 }
 [class*="scrollerBase_"]:hover::-webkit-scrollbar-thumb:active {
   background-color: var(--hover-color);
+}
+
+/* --scrollbars: hidden removes every scrollbar (scrolling still works with wheel, touchpad, keys).
+ * A style query reads the setting, so "visible" leaves Discord's own scrollbar rules untouched. */
+@container style(--scrollbars: hidden) {
+  * {
+    scrollbar-width: none !important;
+  }
+  ::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
 }
 
 /* ---- title bar watermark (replaces "ClearVision 7.0.1"; not on macOS) ---- */
